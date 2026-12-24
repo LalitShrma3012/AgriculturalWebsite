@@ -97,7 +97,7 @@
             <div class="card-footer d-flex justify-content-end">
               <a href="{{ url('/admin/products') }}" class="btn btn-outline-secondary mr-2">Cancel</a>
               <button type="submit" class="btn btn-primary px-4">
-                <i class="fas fa-plus mr-1"></i> Add product
+                <i class="fas fa-plus mr-1"></i> Save product
               </button>
             </div>
           </div>

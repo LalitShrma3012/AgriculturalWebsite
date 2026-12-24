@@ -47,6 +47,13 @@ class ProductController extends Controller
         return view('admin.product', compact('products'));
     }
 
+    public function showPublicProducts()
+    {
+        $products = Product::all();
+
+        return view('product', compact('products'));
+    }
+
 
     public function editProduct(Product $product)
     {

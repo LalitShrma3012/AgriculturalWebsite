@@ -1,256 +1,205 @@
-<x-backend-layout title="Admin dashboard">
 
-    <!-- Content Header (Page header) -->
-    <div class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1 class="m-0">Dashboard v3</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                        <li class="breadcrumb-item active">Dashboard v3</li>
-                    </ol>
+<x-backend-layout title="Admin Dashboard">
+
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('backend/dist/css/custom.css') }}">
+        <style>
+            .dashboard-wrapper {
+                padding: 10px 5px 25px;
+            }
+
+            .dashboard-welcome {
+                background: linear-gradient(120deg, #172b3a, #254b42);
+                color: #fff;
+                border-radius: 12px;
+                padding: 25px 30px;
+                margin-bottom: 25px;
+                box-shadow: 0 5px 18px rgba(0,0,0,.08);
+            }
+
+            .dashboard-welcome h3 {
+                font-weight: 700;
+                margin-bottom: 7px;
+            }
+
+            .dashboard-welcome p {
+                color: #d0ded9;
+                margin-bottom: 0;
+                font-size: 14px;
+            }
+
+            .dashboard-card {
+                background: #fff;
+                border: 1px solid #edf0f2;
+                border-radius: 12px;
+                min-height: 175px;
+                padding: 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 3px 12px rgba(0,0,0,.045);
+                transition: transform .2s ease, box-shadow .2s ease;
+            }
+
+            .dashboard-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 7px 20px rgba(0,0,0,.09);
+            }
+
+            .dashboard-card-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 22px;
+            }
+
+            .dashboard-icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 11px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+            }
+
+            .icon-green { background: #e6f5ed; color: #24945b; }
+            .icon-blue { background: #e8f0ff; color: #3974d8; }
+            .icon-orange { background: #fff1df; color: #e69a31; }
+            .icon-purple { background: #f1eaff; color: #8656c9; }
+
+            .dashboard-label {
+                color: #77818b;
+                font-size: 13px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            .dashboard-number {
+                font-size: 30px;
+                font-weight: 700;
+                color: #263746;
+                line-height: 1.2;
+            }
+
+            .dashboard-subtitle {
+                color: #9aa2aa;
+                font-size: 12px;
+                margin-top: 7px;
+            }
+
+            .enquiry-stat {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 7px 0;
+                border-bottom: 1px solid #f0f1f3;
+                font-size: 13px;
+            }
+
+            .enquiry-stat:last-child {
+                border-bottom: 0;
+            }
+
+            .enquiry-stat strong {
+                color: #263746;
+                font-size: 15px;
+            }
+
+            .dashboard-placeholder {
+                color: #9aa2aa;
+                font-size: 13px;
+                margin-top: 12px;
+            }
+        </style>
+    @endpush
+
+    <div class="container-fluid dashboard-wrapper">
+
+        <!-- Welcome Header -->
+        <div class="dashboard-welcome">
+            <h3>
+                <i class="fas fa-leaf mr-2"></i>
+                Welcome to Root & Harvest
+            </h3>
+            <p>Manage your products, enquiries and website activities from one place.</p>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="row">
+
+            <!-- Card 1: Products -->
+            <div class="col-xl-3 col-md-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <div class="dashboard-label">Total Products</div>
+                        <div class="dashboard-icon icon-green">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-number">{{ $totalProducts }}</div>
+                    <div class="dashboard-subtitle">Products available in your store</div>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- /.content-header -->
 
-    <!-- Main content -->
-    <div class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-6">
-                    <!-- Visitors -->
-                    <div class="card">
-                        <div class="card-header border-0">
-                            <div class="d-flex justify-content-between">
-                                <h3 class="card-title">Online Store Visitors</h3>
-                                <a href="javascript:void(0);">View Report</a>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="d-flex">
-                                <p class="d-flex flex-column">
-                                    <span class="text-bold text-lg">820</span>
-                                    <span>Visitors Over Time</span>
-                                </p>
-                                <p class="ml-auto d-flex flex-column text-right">
-                                    <span class="text-success">
-                                        <i class="fas fa-arrow-up"></i> 12.5%
-                                    </span>
-                                    <span class="text-muted">Since last week</span>
-                                </p>
-                            </div>
-
-                            <div class="position-relative mb-4">
-                                <canvas id="visitors-chart" height="200"></canvas>
-                            </div>
-
-                            <div class="d-flex flex-row justify-content-end">
-                                <span class="mr-2">
-                                    <i class="fas fa-square text-primary"></i> This Week
-                                </span>
-                                <span>
-                                    <i class="fas fa-square text-gray"></i> Last Week
-                                </span>
-                            </div>
+            <!-- Card 2: Enquiries -->
+            <div class="col-xl-3 col-md-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-top mb-2">
+                        <div class="dashboard-label">Enquiry Overview</div>
+                        <div class="dashboard-icon icon-blue">
+                            <i class="fas fa-comments"></i>
                         </div>
                     </div>
 
-                    <!-- Products -->
-                    <div class="card">
-                        <div class="card-header border-0">
-                            <h3 class="card-title">Products</h3>
-                            <div class="card-tools">
-                                <a href="#" class="btn btn-tool btn-sm">
-                                    <i class="fas fa-download"></i>
-                                </a>
-                                <a href="#" class="btn btn-tool btn-sm">
-                                    <i class="fas fa-bars"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="card-body table-responsive p-0">
-                            <table class="table table-striped table-valign-middle">
-                                <thead>
-                                    <tr>
-                                        <th>Product</th>
-                                        <th>Price</th>
-                                        <th>Sales</th>
-                                        <th>More</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <img src="{{ asset('backend/dist/img/default-150x150.png') }}" alt="Product 1" class="img-circle img-size-32 mr-2">
-                                            Some Product
-                                        </td>
-                                        <td>$13 USD</td>
-                                        <td>
-                                            <small class="text-success mr-1">
-                                                <i class="fas fa-arrow-up"></i> 12%
-                                            </small>
-                                            12,000 Sold
-                                        </td>
-                                        <td>
-                                            <a href="#" class="text-muted"><i class="fas fa-search"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <img src="{{ asset('backenddist/img/default-150x150.png') }}" alt="Product 1" class="img-circle img-size-32 mr-2">
-                                            Another Product
-                                        </td>
-                                        <td>$29 USD</td>
-                                        <td>
-                                            <small class="text-warning mr-1">
-                                                <i class="fas fa-arrow-down"></i> 0.5%
-                                            </small>
-                                            123,234 Sold
-                                        </td>
-                                        <td>
-                                            <a href="#" class="text-muted"><i class="fas fa-search"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <img src="{{ asset('backend/dist/img/default-150x150.png') }}" alt="Product 1" class="img-circle img-size-32 mr-2">
-                                            Amazing Product
-                                        </td>
-                                        <td>$1,230 USD</td>
-                                        <td>
-                                            <small class="text-danger mr-1">
-                                                <i class="fas fa-arrow-down"></i> 3%
-                                            </small>
-                                            198 Sold
-                                        </td>
-                                        <td>
-                                            <a href="#" class="text-muted"><i class="fas fa-search"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <img src="{{ asset('backend/dist/img/default-150x150.png') }}" alt="Product 1" class="img-circle img-size-32 mr-2">
-                                            Perfect Item
-                                            <span class="badge bg-danger">NEW</span>
-                                        </td>
-                                        <td>$199 USD</td>
-                                        <td>
-                                            <small class="text-success mr-1">
-                                                <i class="fas fa-arrow-up"></i> 63%
-                                            </small>
-                                            87 Sold
-                                        </td>
-                                        <td>
-                                            <a href="#" class="text-muted"><i class="fas fa-search"></i></a>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <!-- Sales -->
-                    <div class="card">
-                        <div class="card-header border-0">
-                            <div class="d-flex justify-content-between">
-                                <h3 class="card-title">Sales</h3>
-                                <a href="javascript:void(0);">View Report</a>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="d-flex">
-                                <p class="d-flex flex-column">
-                                    <span class="text-bold text-lg">$18,230.00</span>
-                                    <span>Sales Over Time</span>
-                                </p>
-                                <p class="ml-auto d-flex flex-column text-right">
-                                    <span class="text-success">
-                                        <i class="fas fa-arrow-up"></i> 33.1%
-                                    </span>
-                                    <span class="text-muted">Since last month</span>
-                                </p>
-                            </div>
-
-                            <div class="position-relative mb-4">
-                                <canvas id="sales-chart" height="200"></canvas>
-                            </div>
-
-                            <div class="d-flex flex-row justify-content-end">
-                                <span class="mr-2">
-                                    <i class="fas fa-square text-primary"></i> This year
-                                </span>
-                                <span>
-                                    <i class="fas fa-square text-gray"></i> Last year
-                                </span>
-                            </div>
-                        </div>
+                    <div class="enquiry-stat">
+                        <span>Total Enquiries</span>
+                        <strong>{{ $totalEnquiries }}</strong>
                     </div>
 
-                    <!-- Store overview -->
-                    <div class="card">
-                        <div class="card-header border-0">
-                            <h3 class="card-title">Online Store Overview</h3>
-                            <div class="card-tools">
-                                <a href="#" class="btn btn-sm btn-tool">
-                                    <i class="fas fa-download"></i>
-                                </a>
-                                <a href="#" class="btn btn-sm btn-tool">
-                                    <i class="fas fa-bars"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-center border-bottom mb-3">
-                                <p class="text-success text-xl">
-                                    <i class="ion ion-ios-refresh-empty"></i>
-                                </p>
-                                <p class="d-flex flex-column text-right">
-                                    <span class="font-weight-bold">
-                                        <i class="ion ion-android-arrow-up text-success"></i> 12%
-                                    </span>
-                                    <span class="text-muted">CONVERSION RATE</span>
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center border-bottom mb-3">
-                                <p class="text-warning text-xl">
-                                    <i class="ion ion-ios-cart-outline"></i>
-                                </p>
-                                <p class="d-flex flex-column text-right">
-                                    <span class="font-weight-bold">
-                                        <i class="ion ion-android-arrow-up text-warning"></i> 0.8%
-                                    </span>
-                                    <span class="text-muted">SALES RATE</span>
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center mb-0">
-                                <p class="text-danger text-xl">
-                                    <i class="ion ion-ios-people-outline"></i>
-                                </p>
-                                <p class="d-flex flex-column text-right">
-                                    <span class="font-weight-bold">
-                                        <i class="ion ion-android-arrow-down text-danger"></i> 1%
-                                    </span>
-                                    <span class="text-muted">REGISTRATION RATE</span>
-                                </p>
-                            </div>
-                        </div>
+                    <div class="enquiry-stat">
+                        <span>Pending</span>
+                        <strong class="text-warning">{{ $pendingEnquiries }}</strong>
+                    </div>
+
+                    <div class="enquiry-stat">
+                        <span>Resolved</span>
+                        <strong class="text-success">{{ $resolvedEnquiries }}</strong>
                     </div>
                 </div>
             </div>
+
+            <!-- Card 3: Other -->
+            <div class="col-xl-3 col-md-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <div class="dashboard-label">Other Statistics</div>
+                        <div class="dashboard-icon icon-orange">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-number">--</div>
+                    <div class="dashboard-subtitle">Additional insights coming soon</div>
+                </div>
+            </div>
+
+            <!-- Card 4: Other -->
+            <div class="col-xl-3 col-md-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <div class="dashboard-label">Other Activities</div>
+                        <div class="dashboard-icon icon-purple">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-number">--</div>
+                    <div class="dashboard-subtitle">More dashboard features coming soon</div>
+                </div>
+            </div>
+
         </div>
     </div>
-    <!-- /.content -->
 
-@push('scripts')
-    <script src="{{ asset('backend/plugins/chart.js/Chart.min.js') }}"></script>
-    <script src="{{ asset('backend/dist/js/demo.js') }}"></script>
-    <script src="{{ asset('backend/dist/js/pages/dashboard3.js') }}"></script>
-@endpush
 </x-backend-layout>

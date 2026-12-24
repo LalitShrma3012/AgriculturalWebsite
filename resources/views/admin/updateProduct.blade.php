@@ -159,7 +159,7 @@
               </a>
 
               <button type="submit" class="btn btn-primary px-4">
-                <i class="fas fa-save mr-1"></i> Update product
+                <i class="fas fa-save mr-1"></i>Save Product
               </button>
 
             </div>

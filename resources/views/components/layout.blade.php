@@ -69,7 +69,7 @@
                 <a href="{{ url('/product') }}" class="nav-item nav-link {{ request()->is('product')?'active':'' }}">Product</a>
                 <a href="{{ url('/contact') }}" class="nav-item nav-link {{ request()->is('contact')?'active':'' }}">Contact</a>
             </div>
-            <a href="{{ url('/product') }}" class="btn farm-nav-cta py-2 px-4 d-none d-lg-flex align-items-center" style="background-color: #4000ff;">Explore products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ url('/product') }}" class="btn farm-nav-cta py-2 px-4 d-none d-lg-flex align-items-center">Explore products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </nav>
 

@@ -75,91 +75,50 @@
                 <div class="product-section-heading row align-items-end g-4 mb-5">
                     <div class="col-lg-7">
                         <span class="product-eyebrow product-eyebrow-dark">A taste of the harvest</span>
-                        <h2 class="display-5 mb-0" id="product-catalog-title">A harvest in six colors.</h2>
+                        <h2 class="display-5 mb-0" id="product-catalog-title">PRODUCTS</h2>
                     </div>
                     <div class="col-lg-5">
                         <p class="mb-0">Explore the produce that inspires us, from field-grown favorites to seasonal fruit. Every crop has a story worth sharing.</p>
                     </div>
                 </div>
                 <div class="row g-4">
-                    <div class="col-lg-4 col-md-6">
-                        <article class="product-card h-100">
-                            <div class="product-card-image">
-                                <img src="{{ asset('frontend/img/product-vegetables.jpg') }}" alt="Sun-ripened tomatoes growing on the vine">
-                            </div>
-                            <div class="product-card-body">
-                                <span class="product-card-label">From the garden</span>
-                                <h3>Vine &amp; garden vegetables</h3>
-                                <p>Colorful, versatile produce for bright salads, slow-cooked sauces, and everyday meals.</p>
-                                <a class="product-card-link" href="{{ url('/contact') }}">Ask us about the harvest <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="product-card h-100">
-                            <div class="product-card-image">
-                                <img src="{{ asset('frontend/img/product-fruits.jpg') }}" alt="A grower gathering ripe strawberries in a field">
-                            </div>
-                            <div class="product-card-body">
-                                <span class="product-card-label">Picked with care</span>
-                                <h3>Field-grown fruits</h3>
-                                <p>Fruit at its most inviting: bright in color, full of flavor, and lovely on its own.</p>
-                                <a class="product-card-link" href="{{ url('/contact') }}">Ask us about the harvest <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="product-card h-100">
-                            <div class="product-card-image">
-                                <img src="{{ asset('frontend/img/product-greens-herbs.jpg') }}" alt="A grower tending rows of green plants in the field">
-                            </div>
-                            <div class="product-card-body">
-                                <span class="product-card-label">Fresh from the field</span>
-                                <h3>Field-grown produce</h3>
-                                <p>Thoughtful growing and hands-on care shape every crop from the field to the table.</p>
-                                <a class="product-card-link" href="{{ url('/contact') }}">Ask us about the harvest <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="product-card h-100">
-                            <div class="product-card-image">
-                                <img src="{{ asset('frontend/img/product-grains-pulses.jpg') }}" alt="Fresh blueberries with a natural bloom">
-                            </div>
-                            <div class="product-card-body">
-                                <span class="product-card-label">Small &amp; vibrant</span>
-                                <h3>Berries &amp; small fruit</h3>
-                                <p>Little bursts of color that are just as lovely in a breakfast bowl as by the handful.</p>
-                                <a class="product-card-link" href="{{ url('/contact') }}">Ask us about the harvest <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="product-card h-100">
-                            <div class="product-card-image">
-                                <img src="{{ asset('frontend/img/product-seeds-seedlings.jpg') }}" alt="Yellow fruit ripening on branches in an orchard">
-                            </div>
-                            <div class="product-card-body">
-                                <span class="product-card-label">A little sunshine</span>
-                                <h3>Orchard fruits</h3>
-                                <p>Orchard-grown fruit brings a sunny, naturally sweet note to snacks and shared meals.</p>
-                                <a class="product-card-link" href="{{ url('/contact') }}">Ask us about the harvest <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="product-card h-100">
-                            <div class="product-card-image">
-                                <img src="{{ asset('frontend/img/product-seasonal-harvest.jpg') }}" alt="Fresh strawberries gathered in harvest crates">
-                            </div>
-                            <div class="product-card-body">
-                                <span class="product-card-label">Here for a season</span>
-                                <h3>Seasonal picks</h3>
-                                <p>What's ready changes with the year. Follow the season for its freshest inspiration.</p>
-                                <a class="product-card-link" href="{{ url('/contact') }}">Ask us about the harvest <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
+
+                    @foreach($products as $product)
+
+                        <div class="col-lg-4 col-md-6">
+
+                            <article class="product-card h-100">
+
+                                <div class="product-card-image">
+                                    <img
+                                        src="{{ asset('storage/' . $product->product_image) }}"
+                                        alt="{{ $product->product_name }}"
+                                    >
+                                </div>
+
+                                <div class="product-card-body">
+                                   
+                                    <h3>{{ $product->product_name }}</h3>
+
+                                    <h6><strong>{{ $product->price }}</strong></h6>
+
+                                    <p>{{ $product->description }}</p>
+
+                                    <a class="product-card-link"
+                                        href="{{ url('/contact') }}">
+                                        Ask us about the product
+                                        <i class="fas fa-arrow-right"
+                                        aria-hidden="true"></i>
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    @endforeach
+
                 </div>
             </div>
         </section>

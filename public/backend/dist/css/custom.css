@@ -1,0 +1,562 @@
+
+/* Dark Admin Navbar */
+
+.main-header {
+    background-color: #212529 !important;
+    border-bottom: 1px solid #343a40 !important;
+}
+
+/* Navbar text and icons */
+.main-header .navbar-nav .nav-link {
+    color: #ced4da !important;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.main-header .navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background-color: #343a40;
+    border-radius: 5px;
+}
+
+/* =================================
+   NAVY BLUE ADMIN NAVBAR
+================================= */
+
+.main-header {
+    background-color: #1e2b45 !important;
+    border-bottom: 1px solid #263653 !important;
+}
+
+/* Navbar links and icons */
+.main-header .navbar-nav .nav-link {
+    color: #dbe4f0 !important;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.main-header .navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background-color: #2c3e5f;
+    border-radius: 5px;
+}
+
+/* Active navigation */
+.main-header .navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background-color: #344968;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+/* Brand */
+.main-header .navbar-nav .nav-link.font-weight-bold {
+    color: #ffffff !important;
+}
+
+/* Dropdown menu */
+.main-header .dropdown-menu {
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Dropdown items */
+.main-header .dropdown-item {
+    color: #343a40;
+    border-radius: 5px;
+    padding: 9px 12px;
+}
+
+.main-header .dropdown-item:hover {
+    background-color: #f1f3f5;
+}
+
+
+
+
+/* Sidebar background */
+.main-sidebar {
+    background-color: #0b2545 !important;
+}
+
+/* Sidebar navigation text */
+.main-sidebar .nav-sidebar .nav-link {
+    color: #ffffff !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+/* Active sidebar item */
+.main-sidebar .nav-sidebar .nav-link.active {
+    background-color: #ffffff !important;
+    color: #0b2545 !important;
+}
+
+/* Active item text */
+.main-sidebar .nav-sidebar .nav-link.active p {
+    color: #0b2545 !important;
+}
+
+/* Hover effect */
+.main-sidebar .nav-sidebar .nav-link:hover {
+    background-color: #193b60 !important;
+    color: #ffffff !important;
+}
+
+
+/* Product Image Preview */
+
+.product-preview {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-preview:hover {
+    transform: scale(1.12);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.bg-navy {
+    background-color: #202a3e !important;
+}
+
+
+/* Product Card */
+.product-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.product-card .card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 18px;
+}
+
+.product-card .card-body {
+    background: #ffffff;
+}
+
+.product-card .card-footer {
+    background: #f8f9fa;
+    color: #6c757d;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Product Table */
+#productsTable {
+    color: #343a40;
+    background-color: #ffffff;
+}
+
+#productsTable thead th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+#productsTable tbody td {
+    vertical-align: middle;
+}
+
+#productsTable tbody tr:hover {
+    background-color: #f8fbf8;
+}
+
+/* DataTables Search */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 5px 10px;
+    outline: none;
+    background-color: #ffffff;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.15);
+}
+
+/* Pagination */
+.dataTables_wrapper .page-item.active .page-link {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #ffffff;
+}
+
+.dataTables_wrapper .page-link {
+    color: #28a745;
+}
+
+.dataTables_wrapper .page-link:hover {
+    background-color: #eaf5ed;
+    color: #218838;
+}
+
+/* Product Image */
+.product-preview {
+    transition: transform 0.2s ease;
+}
+
+.product-preview:hover {
+    transform: scale(1.08);
+}
+
+/* Modal */
+#productImageModal .modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+#productImageModal .modal-title {
+    color: #343a40;
+    font-weight: 600;
+}
+
+
+
+
+
+/* =================================
+   ENQUIRY MANAGEMENT TABLE
+================================= */
+
+/* Enquiry Card */
+.enquiry-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.enquiry-card .card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 18px;
+}
+
+.enquiry-card .card-body {
+    background: #ffffff;
+}
+
+/* Enquiry Table */
+#enquiriesTable {
+    color: #343a40;
+    background-color: #ffffff;
+}
+
+#enquiriesTable thead th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+#enquiriesTable tbody td {
+    vertical-align: middle;
+}
+
+#enquiriesTable tbody tr:hover {
+    background-color: #f8fbf8;
+}
+
+/* Enquiry Status */
+.enquiry-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Enquiry Details Modal */
+#enquiryDetailsModal .modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+#enquiryDetailsModal .modal-title {
+    color: #343a40;
+    font-weight: 600;
+}
+
+#enquiryDetailsModal .modal-body {
+    color: #343a40;
+}
+
+#enquiryDetailsModal .enquiry-detail-label {
+    color: #6c757d;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+#enquiryDetailsModal .enquiry-message {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+
+
+/* =====================================
+   ROOT & HARVEST ADMIN AUTHENTICATION
+===================================== */
+
+.admin-auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #183b2b, #315c40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    font-family: 'Source Sans Pro', sans-serif;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.auth-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Branding */
+
+.auth-brand {
+    margin-bottom: 30px;
+}
+
+.auth-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e9f2e9;
+    color: #315c40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.auth-brand h3 {
+    color: #244b35;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.auth-brand p {
+    color: #7b857e;
+    font-size: 14px;
+}
+
+/* Tabs */
+
+.auth-tabs {
+    background: #f0f4f0;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.auth-tabs .nav-link {
+    color: #315c40;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.auth-tabs .nav-link.active {
+    background: #315c40;
+    color: #ffffff;
+}
+
+/* Form */
+
+.auth-heading {
+    color: #244b35;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.auth-subheading {
+    color: #87918a;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.auth-card .form-label {
+    color: #39463d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-card .form-control {
+    height: 45px;
+    border-radius: 7px;
+    border: 1px solid #dce4dd;
+    font-size: 14px;
+    padding: 10px 13px;
+}
+
+.auth-card .form-control:focus {
+    border-color: #548b61;
+    box-shadow: 0 0 0 3px rgba(84, 139, 97, 0.12);
+}
+
+/* Submit Button */
+
+.auth-submit-btn {
+    background: #315c40;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.auth-submit-btn:hover {
+    background: #244b35;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+
+.auth-footer {
+    border-top: 1px solid #edf0ed;
+    margin-top: 30px;
+    padding-top: 18px;
+    text-align: center;
+    color: #929b94;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* =====================================
+   AUTH PAGE - FIT WITHIN SCREEN
+===================================== */
+
+.admin-auth-page {
+    min-height: 100vh;
+    height: 100vh;
+    padding: 10px 15px;
+    overflow-y: auto;
+}
+
+.auth-wrapper {
+    max-width: 440px;
+    width: 100%;
+    margin: auto;
+}
+
+.auth-card {
+    padding: 22px 30px;
+}
+
+/* Reduce branding spacing */
+.auth-brand {
+    margin-bottom: 18px;
+}
+
+.auth-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.auth-brand h3 {
+    font-size: 22px;
+}
+
+/* Reduce tab spacing */
+.auth-tabs {
+    margin-bottom: 18px !important;
+}
+
+/* Form spacing */
+.auth-subheading {
+    margin-bottom: 15px;
+}
+
+.auth-card .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+.auth-card .mb-4 {
+    margin-bottom: 15px !important;
+}
+
+.auth-card .form-control {
+    height: 40px;
+    padding: 8px 12px;
+}
+
+/* Footer */
+.auth-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+}
+
+/* Smaller laptop screens */
+@media (max-height: 750px) {
+    .auth-card {
+        padding: 16px 25px;
+    }
+
+    .auth-brand {
+        margin-bottom: 12px;
+    }
+
+    .auth-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .auth-brand h3 {
+        font-size: 19px;
+    }
+
+    .auth-tabs {
+        margin-bottom: 12px !important;
+    }
+
+    .auth-subheading {
+        margin-bottom: 10px;
+    }
+
+    .auth-footer {
+        margin-top: 12px;
+        padding-top: 9px;
+    }
+}
