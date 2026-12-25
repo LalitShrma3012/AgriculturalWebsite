@@ -70,59 +70,9 @@
             </div>
         </section>
 
-        <section class="container-xxl product-catalog py-5" id="product-catalog" aria-labelledby="product-catalog-title">
-            <div class="container">
-                <div class="product-section-heading row align-items-end g-4 mb-5">
-                    <div class="col-lg-7">
-                        <span class="product-eyebrow product-eyebrow-dark">A taste of the harvest</span>
-                        <h2 class="display-5 mb-0" id="product-catalog-title">PRODUCTS</h2>
-                    </div>
-                    <div class="col-lg-5">
-                        <p class="mb-0">Explore the produce that inspires us, from field-grown favorites to seasonal fruit. Every crop has a story worth sharing.</p>
-                    </div>
-                </div>
-                <div class="row g-4">
+        @include('partials.product-section')
 
-                    @foreach($products as $product)
-
-                        <div class="col-lg-4 col-md-6">
-
-                            <article class="product-card h-100">
-
-                                <div class="product-card-image">
-                                    <img
-                                        src="{{ asset('storage/' . $product->product_image) }}"
-                                        alt="{{ $product->product_name }}"
-                                    >
-                                </div>
-
-                                <div class="product-card-body">
-                                   
-                                    <h3>{{ $product->product_name }}</h3>
-
-                                    <h6><strong>{{ $product->price }}</strong></h6>
-
-                                    <p>{{ $product->description }}</p>
-
-                                    <a class="product-card-link"
-                                        href="{{ url('/contact') }}">
-                                        Ask us about the product
-                                        <i class="fas fa-arrow-right"
-                                        aria-hidden="true"></i>
-                                    </a>
-
-                                </div>
-
-                            </article>
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-            </div>
-        </section>
-
+        
         <section class="container-xxl product-spotlight py-5" aria-labelledby="product-spotlight-title">
             <div class="container">
                 <div class="row align-items-center g-5">

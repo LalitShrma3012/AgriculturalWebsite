@@ -8,11 +8,12 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    
-        public function store(Request $request){
+
+    public function store(Request $request)
+    {
 
 
-            $validatedData = $request->validate([
+        $validatedData = $request->validate([
 
             'product_name' => 'required|string|max:255',
 
@@ -26,7 +27,7 @@ class ProductController extends Controller
 
         // Step 2: Store uploaded image
         $imagePath = $request->file('product_image')
-                             ->store('products', 'public');
+            ->store('products', 'public');
 
         // Step 3: Add image path to validated data
         $validatedData['product_image'] = $imagePath;
@@ -47,9 +48,14 @@ class ProductController extends Controller
         return view('admin.product', compact('products'));
     }
 
-    public function showPublicProducts()
+    public function showPublicProducts(Request $request)
     {
         $products = Product::all();
+
+        if ($request->path() == '/') {
+            return view('index', compact('products'));
+        }
+
 
         return view('product', compact('products'));
     }
@@ -59,7 +65,7 @@ class ProductController extends Controller
     {
         return view('admin.updateProduct', compact('product'));
     }
-        
+
     public function updateProduct(Request $request, Product $product)
     {
         // Step 1: Validate incoming data
@@ -80,7 +86,7 @@ class ProductController extends Controller
 
             // Store the new image
             $imagePath = $request->file('product_image')
-                                ->store('products', 'public');
+                ->store('products', 'public');
 
             // Delete the previous image
             if ($product->product_image) {
@@ -102,7 +108,8 @@ class ProductController extends Controller
     }
 
 
-    public function deleteProduct(Product $product){
+    public function deleteProduct(Product $product)
+    {
 
         // Delete associated image
         if ($product->product_image) {
@@ -113,6 +120,16 @@ class ProductController extends Controller
         return redirect()
             ->route('admin.products.table')
             ->with('success', 'Product deleted successfully!');
+    }
+
+    public function catalog()
+    {
+        return view('product-catalog', ['products' => Product::latest()->get()]);
+    }
+
+    public function detail(Product $product)
+    {
+        return view('product-detail', compact('product'));
     }
 
 

@@ -1,4 +1,4 @@
-<x-layout title="contact page">
+<x-layout title="Contact page">
 
 
 

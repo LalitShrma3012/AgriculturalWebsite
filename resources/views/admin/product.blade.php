@@ -9,7 +9,7 @@
       border-radius: 10px;
       overflow: hidden;
     }
-  
+
     .product-card .card-header {
       background: #ffffff;
       border-bottom: 1px solid #e9ecef;
@@ -119,9 +119,7 @@
           Product
         </h3>
 
-        <a href="{{ route('admin.products.create') }}"
-          class="btn btn-success btn-sm shadow-sm"
-          title="Add New Product"
+        <a href="{{ route('admin.products.create') }}" class="btn btn-success btn-sm shadow-sm" title="Add New Product"
           style="position: absolute; right: 15px;">
           <i class="fas fa-plus"></i>
         </a>
@@ -156,14 +154,9 @@
 
                   <!-- Product Image -->
                   <td class="text-center align-middle">
-                    <img src="{{ asset('storage/' . $product->product_image) }}"
-                      width="45"
-                      height="45"
-                      alt="{{ $product->product_name }}"
-                      class="rounded border product-preview"
-                      style="object-fit: cover; cursor: pointer;"
-                      data-toggle="modal"
-                      data-target="#productImageModal"
+                    <img src="{{ asset('storage/' . $product->product_image) }}" width="45" height="45"
+                      alt="{{ $product->product_name }}" class="rounded border product-preview"
+                      style="object-fit: cover; cursor: pointer;" data-toggle="modal" data-target="#productImageModal"
                       data-image="{{ asset('storage/' . $product->product_image) }}"
                       data-name="{{ $product->product_name }}">
                   </td>
@@ -184,21 +177,17 @@
                     <div class="d-flex justify-content-center">
 
                       <a href="{{ route('admin.products.edit', $product->id) }}"
-                        class="btn btn-outline-success btn-sm mx-1"
-                        title="Edit Product">
+                        class="btn btn-outline-success btn-sm mx-1" title="Edit Product">
                         <i class="fas fa-edit"></i>
                       </a>
 
-                      <form action="{{ route('admin.products.delete', $product->id) }}"
-                        method="POST"
+                      <form action="{{ route('admin.products.delete', $product->id) }}" method="POST"
                         onsubmit="return confirm('Are you sure you want to delete this product?');">
 
                         @csrf
                         @method('DELETE')
 
-                        <button type="submit"
-                          class="btn btn-outline-danger btn-sm mx-1"
-                          title="Delete Product">
+                        <button type="submit" class="btn btn-outline-danger btn-sm mx-1" title="Delete Product">
                           <i class="fas fa-trash-alt"></i>
                         </button>
 
@@ -233,10 +222,7 @@
                 Product Preview
               </h5>
 
-              <button type="button"
-                class="close text-dark"
-                data-dismiss="modal"
-                aria-label="Close">
+              <button type="button" class="close text-dark" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
 
@@ -249,10 +235,7 @@
 
                 <div class="card-body p-2">
 
-                  <img src=""
-                    id="modalProductImage"
-                    class="img-fluid rounded"
-                    alt="Product Image"
+                  <img src="" id="modalProductImage" class="img-fluid rounded" alt="Product Image"
                     style="max-height: 400px; width: 100%; object-fit: contain;">
 
                 </div>
@@ -296,50 +279,62 @@
     <script src="{{ asset('backend/plugins/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
 
     <script>
-
       $('#productsTable').DataTable({
-
         paging: true,
         searching: true,
         ordering: true,
         responsive: true,
-
         pageLength: 10,
         lengthChange: true,
-
         order: [[0, 'asc']],
 
         columnDefs: [
           {
+            // S.No.: each product keeps its number, so it can be sorted
             targets: 0,
+            orderable: true,
             searchable: false,
-            orderable: false,
+            type: 'num',
             render: function (data, type, row, meta) {
-              return meta.row + meta.settings._iDisplayStart + 1;
+              return meta.row + 1;
             }
           },
           {
+            // Price: sort by the number, not the "₹2,025.00" text
+            targets: 3,
+            orderable: true,
+            type: 'num',
+            render: function (data, type) {
+              if (type === 'sort' || type === 'type') {
+                var text = $('<div>').html(data).text();
+                return parseFloat(text.replace(/[^0-9.]/g, '')) || 0;
+              }
+              return data;
+            }
+          },
+          {
+            // Image and Actions: no sorting or searching
             targets: [1, 4],
             orderable: false,
             searchable: false
+          },
+          {
+            // Product Name: searchable, but not sortable
+            targets: 2,
+            orderable: false
           }
         ]
-
       });
-
 
       // Product Image Preview
       $(document).on('click', '.product-preview', function () {
-
         let imageUrl = $(this).attr('data-image');
         let productName = $(this).attr('data-name');
 
         $('#modalProductImage').attr('src', imageUrl);
         $('#modalProductName').text(productName);
         $('#productModalTitle').text(productName);
-
       });
-
     </script>
 
   @endpush

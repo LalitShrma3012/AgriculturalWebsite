@@ -1,114 +1,3 @@
-
-/* Dark Admin Navbar */
-
-.main-header {
-    background-color: #212529 !important;
-    border-bottom: 1px solid #343a40 !important;
-}
-
-/* Navbar text and icons */
-.main-header .navbar-nav .nav-link {
-    color: #ced4da !important;
-    font-size: 14px;
-    transition: all 0.2s ease;
-}
-
-/* Hover effect */
-.main-header .navbar-nav .nav-link:hover {
-    color: #ffffff !important;
-    background-color: #343a40;
-    border-radius: 5px;
-}
-
-/* =================================
-   NAVY BLUE ADMIN NAVBAR
-================================= */
-
-.main-header {
-    background-color: #1e2b45 !important;
-    border-bottom: 1px solid #263653 !important;
-}
-
-/* Navbar links and icons */
-.main-header .navbar-nav .nav-link {
-    color: #dbe4f0 !important;
-    font-size: 14px;
-    transition: all 0.2s ease;
-}
-
-/* Hover effect */
-.main-header .navbar-nav .nav-link:hover {
-    color: #ffffff !important;
-    background-color: #2c3e5f;
-    border-radius: 5px;
-}
-
-/* Active navigation */
-.main-header .navbar-nav .nav-link.active {
-    color: #ffffff !important;
-    background-color: #344968;
-    font-weight: 600;
-    border-radius: 5px;
-}
-
-/* Brand */
-.main-header .navbar-nav .nav-link.font-weight-bold {
-    color: #ffffff !important;
-}
-
-/* Dropdown menu */
-.main-header .dropdown-menu {
-    border: none;
-    border-radius: 8px;
-    padding: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* Dropdown items */
-.main-header .dropdown-item {
-    color: #343a40;
-    border-radius: 5px;
-    padding: 9px 12px;
-}
-
-.main-header .dropdown-item:hover {
-    background-color: #f1f3f5;
-}
-
-
-
-
-/* Sidebar background */
-.main-sidebar {
-    background-color: #0b2545 !important;
-}
-
-/* Sidebar navigation text */
-.main-sidebar .nav-sidebar .nav-link {
-    color: #ffffff !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-/* Active sidebar item */
-.main-sidebar .nav-sidebar .nav-link.active {
-    background-color: #ffffff !important;
-    color: #0b2545 !important;
-}
-
-/* Active item text */
-.main-sidebar .nav-sidebar .nav-link.active p {
-    color: #0b2545 !important;
-}
-
-/* Hover effect */
-.main-sidebar .nav-sidebar .nav-link:hover {
-    background-color: #193b60 !important;
-    color: #ffffff !important;
-}
-
-
 /* Product Image Preview */
 
 .product-preview {
@@ -280,27 +169,27 @@
 }
 
 /* Enquiry Details Modal */
-#enquiryDetailsModal .modal-header {
+#enquiryModal .modal-header {
     background-color: #f8f9fa;
     border-bottom: 1px solid #e9ecef;
 }
 
-#enquiryDetailsModal .modal-title {
+#enquiryModal .modal-title {
     color: #343a40;
     font-weight: 600;
 }
 
-#enquiryDetailsModal .modal-body {
+#enquiryModal .modal-body {
     color: #343a40;
 }
 
-#enquiryDetailsModal .enquiry-detail-label {
+#enquiryModal .enquiry-detail-label {
     color: #6c757d;
     font-weight: 600;
     margin-bottom: 4px;
 }
 
-#enquiryDetailsModal .enquiry-message {
+#enquiryModal .enquiry-message {
     background-color: #f8f9fa;
     border: 1px solid #e9ecef;
     border-radius: 6px;

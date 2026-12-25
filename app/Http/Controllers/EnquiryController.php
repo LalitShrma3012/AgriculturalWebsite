@@ -33,4 +33,12 @@ class EnquiryController extends Controller
 
         return view('admin.enquiries', compact('enquiries'));
     }
+
+    public function resolve(Enquiry $enquiry){
+
+        $enquiry->status = 'resolved';
+        $enquiry->save();
+
+        return back()->with('success', 'Enquiry marked as resolved.');
+    }
 }

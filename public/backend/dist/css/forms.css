@@ -1,0 +1,25 @@
+/* Add and update product pages */
+.pf { max-width: 1140px; padding: 18px 16px 24px; }
+.pf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.pf-head h1 { font-size: 1.35rem; font-weight: 700; margin: 0; color: #243042; }
+.pf-head .breadcrumb { background: none; margin: 0; padding: 0; font-size: 14px; }
+.pf-head .breadcrumb a { color: #3c6e9f; }
+
+.pf .card.pf-card { border: 1px solid #d5dde7; border-radius: 6px; box-shadow: none; margin-bottom: 16px; }
+.pf-card .card-header { font-weight: 700; padding: 12px 18px; background: #f6f8fb; }
+.pf-card .card-body { padding: 18px; }
+.pf label:not(.custom-file-label) { font-size: 14px; font-weight: 600; }
+.pf .form-control:focus,
+.pf .custom-file-input:focus ~ .custom-file-label { border-color: #2b4570; box-shadow: 0 0 0 3px rgba(43,69,112,.15); }
+
+.pf-preview { height: 220px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center;
+    border: 2px dashed #c3cedc; border-radius: 6px; background: #f6f8fb; overflow: hidden; }
+.pf-preview-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pf-empty { display: flex; flex-direction: column; align-items: center; color: #667284; font-size: 14px; }
+.pf-empty i { font-size: 34px; margin-bottom: 8px; }
+.pf .custom-file-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 90px; }
+
+.pf-actions { display: flex; justify-content: flex-end; padding: 12px 18px; background: #fff;
+    border: 1px solid #d5dde7; border-radius: 6px; }
+.pf-save { background: #2b4570; color: #fff; padding-left: 22px; padding-right: 22px; }
+.pf-save:hover { background: #213657; color: #fff; }

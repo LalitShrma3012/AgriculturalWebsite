@@ -24,6 +24,10 @@ Route::view('/contact', 'contact');
 Route::post('/enquiry', [EnquiryController::class, 'store'])
     ->name('enquiry.store');
 
+Route::get('/catalog', [ProductController::class, 'catalog'])->name('catalog.index');
+
+Route::get('/catalog/{product}', [ProductController::class, 'detail'])->name('catalog.show');
+
 
 Route::middleware(['admin.auth'])->group(function(){
     
@@ -63,6 +67,9 @@ Route::middleware(['admin.auth'])->group(function(){
     // Route to display all customer enquiries
     Route::get('/admin/enquiries', [EnquiryController::class, 'showEnquiries'])
         ->name('admin.enquiries');
+
+    Route::patch('/admin/enquiries/{enquiry}/resolve', [EnquiryController::class, 'resolve'])
+    ->name('admin.enquiries.resolve');
 
 
 });

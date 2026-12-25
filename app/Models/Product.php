@@ -6,11 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    //
+    public const CATEGORIES = [
+        'Cereal & Millets',
+        'Pulses (Legumes)',
+        'Machines',
+        'Fruit & Vegetables',
+    ];
+
     protected $fillable = [
-        'product_name', 
+        'product_name',
         'price',
         'description',
-        'product_image'
+        'product_image',
+        'category',
     ];
 }
